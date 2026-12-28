@@ -6,12 +6,12 @@ Bamboo Studio Addon checks an editable 3MF layer by layer, adds support where ne
 
 [**Download for Windows x64**](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases/latest) · [Quick start](#quick-start) · [Before and after](#support-comparisons) · [Limits](#limits-and-feedback) · [License](LICENSE.md)
 
-**v1.1.1** · English and Simplified Chinese · Portable · Free for non-commercial use  
+**v1.1.2** · English and Simplified Chinese · Portable · Free for non-commercial use  
 Requires **Bambu Studio** installed separately on Windows x64. Analysis runs locally. No Python installation, AI account or printer connection required.
 
 ![English workbench showing support settings, estimated print time and filament changes, added supports in purple and the selected part’s stability chart](assets/overview-v1.1.0-en.png)
 
-*Example plate in the v1.1.0 English workbench. The analysis view is unchanged in v1.1.1. Light blue shows existing or shared support paths. Bright purple highlights added paths.*
+*Example plate in the v1.1.0 English workbench. Light blue shows existing or shared support paths. Bright purple highlights added paths.*
 
 ## What you can check before printing
 
@@ -69,9 +69,13 @@ Look at the paths immediately below the feature. A nearby branch may still leave
 - **Extra analysis takes time.** Testing alternative support paths can require several local slices. Complex plates may take longer to analyze than a single slice in Bambu Studio. Time and filament figures are slicer estimates.
 - **Compatibility varies.** Check the result on your printer, material and Bambu Studio version. Keep private models, device IDs and the `local` folder out of issue reports. Include the app version, printer model, filament, layer height, affected layers and steps to reproduce.
 
-## What's new in v1.1.1
+## What's new in v1.1.2
 
-Find the running version in the top bar. Open **Creator** for GitHub, Douyin and a QR code. **Check for updates** queries GitHub only on request, without sending models or analysis records. A download button appears only for a newer stable Windows x64 ZIP. Installation stays manual. Slicing rules are unchanged from v1.1.0.
+**Support settings**, **Prevent tipping** and **Surface quality** stay available after slicing and when you reopen a saved analysis. This fixes a v1.1.1 issue that replaced the three menus with older comparison cards and could incorrectly show “Result missing”.
+
+Extract the new ZIP into a separate folder. To keep saved analyses, close both versions and copy the old `local` folder into the new installation before first launch. Keep the old folder as a backup. Do not merge two existing `local` folders.
+
+Find the running version in the top bar. Open **Creator** for GitHub, Douyin and a QR code. **Check for updates** queries GitHub only on request, without sending models or analysis records. A download button appears only for a newer stable Windows x64 ZIP. Installation stays manual. Slicing rules are unchanged.
 
 ## Use and sharing
 
