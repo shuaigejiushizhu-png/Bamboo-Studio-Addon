@@ -1,64 +1,77 @@
 # Bamboo Studio Addon
 
-**Find unstable parts before you print.** Inspect a Bambu Studio plate layer by layer, see where extra supports would land, and compare the estimated time and filament cost before exporting a new 3MF.
+**Spot the layers where a print could tip or break loose.** A cat’s tail may print on a tiny patch of support for dozens of layers before joining the body. The finished cat looks stable, but the tail can fall off halfway through.
 
-[**Download for Windows x64**](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases/latest) · [All releases](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases) · [License](LICENSE.md)
+Bamboo Studio Addon checks an editable 3MF layer by layer, adds support where needed on a copy, then uses your installed Bambu Studio to reslice it. See the new support paths and compare time and filament costs before you print.
 
-**v1.1.1** · English and Simplified Chinese · Portable · Runs locally · Free for non-commercial use
+[**Download for Windows x64**](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases/latest) · [Quick start](#quick-start) · [Before and after](#support-comparisons) · [Limits](#limits-and-feedback) · [License](LICENSE.md)
+
+**v1.1.1** · English and Simplified Chinese · Portable · Free for non-commercial use  
+Requires **Bambu Studio** installed separately on Windows x64. Analysis runs locally. No Python installation, AI account or printer connection required.
 
 ![English workbench showing support settings, estimated print time and filament changes, added supports in purple and the selected part’s stability chart](assets/overview-v1.1.0-en.png)
 
-*A sliced example plate in the v1.1.0 English workbench. The analysis view is unchanged in v1.1.1. Blue paths show existing supports and purple paths highlight additions. The chart tracks the selected part as it grows.*
+*Example plate in the v1.1.0 English workbench. The analysis view is unchanged in v1.1.1. Light blue shows existing or shared support paths. Bright purple highlights added paths.*
 
-## What's new in v1.1.1
+## What you can check before printing
 
-- **See your version** next to the app name, even when reviewing a plate analyzed in an older version.
-- **Open Creator** for the developer’s GitHub and Douyin profiles. Scan the QR code to open Douyin on your phone.
-- **Check for updates** in the Creator menu. The app contacts GitHub only when you request a check. It sends no models or analysis records. A download button appears only when a newer stable Windows x64 ZIP is available. Installation stays manual.
+1. **Find the weak moment.** Drag the layer slider to see how the estimated center of mass moves relative to the base and supports already in place. Open **Islands** for features that start separately. Check these even if the whole part is green.
+2. **See what changed after slicing.** A painted mark asks Bambu Studio for support. The slicer decides where the branches go. **Paint supports** adds targeted marks and reslices the copy. Inspect the new paths in **Support edits** and the estimated contact beneath isolated features in **Islands**.
+3. **Decide whether the change is worth it.** Compare the original plate, the change and the combined estimate for time and filament. Open **Time breakdown** to see where time went. Export an editable 3MF copy when you are satisfied. Your input file stays intact.
 
-The slicing and support rules are unchanged from v1.1.0.
+## Which setting should I try?
 
-## What to look for
+Start with **Keep original (if unsure)** under **Support settings**. Then choose the lowest level of **Prevent tipping** that addresses the problem. Each level builds on the previous one.
 
-A figure’s hand might start printing on supports long before the arm joins the body. During those layers, the hand is an **island**. It can shift even if the finished figure looks stable.
+| What you see | Try | What changes |
+| --- | --- | --- |
+| Little bed contact | **1 · Local brim** | Adds or widens a brim on selected parts. Inspect the sliced first layer for nearby parts and plate edges that limit the brim. |
+| Weak first layer | **2 · Reinforce** | Can widen the brim further and slow the first layer. With **Keep original**, support wall and gap settings stay as they were. |
+| An isolated feature or a tall, narrow section | **3 · Paint supports** | Adds support paint where needed and checks the resliced paths. With **Keep original**, only parts that already have supports enabled are eligible for paint. |
 
-- **Find the vulnerable layers.** Use the layer slider to see when an island starts and joins the main part. Check the center of mass and support margin as the part grows. A low whole-part risk can still hide a local warning.
-- **Check the actual support paths.** The app marks selected areas on a copy of your project, then asks your installed Bambu Studio to slice it again. Check whether the new paths reach the target and leave enough clearance for removal.
-- **Compare the cost.** See the original estimate, the change and the combined result together. Open **Time breakdown** for details. Time and filament figures are slicer estimates.
+**Support removal.** Tight, standard and easy-release settings account for layer height and material. A wider gap can make removal easier but leave a rougher underside. Review small islands after changing the contact settings, especially with PETG.
+
+**Surface and motion.** Use **Surface quality** for overhangs, outer walls and top surfaces. **Slow down tall, thin parts** is a separate option, off by default. Check the time estimate before enabling it.
 
 ## Quick start
 
-1. **Set up Bambu Studio.** Install it separately on Windows x64 and open it once. Configure your printer, nozzle and filament presets. You do not need Python, an AI account or a connected printer.
-2. **Open the workbench.** Extract the full ZIP to a writable folder. Run `BambooStudioAddon.exe` and keep its console open. If prompted, locate `bambu-studio.exe`. The app opens in your browser on this computer.
-3. **Choose a language.** The default follows your Windows display language. Chinese uses Simplified Chinese and other languages use English. Switch at any time from the top bar. Choose **System** to follow Windows again.
-4. **Prepare your 3MF.** Assign the actual material to each part in Bambu Studio, choose the base process and layer height, and save a backup. Use **Import 3MF** to open a trusted, editable project without post-processing scripts. Select a single-material plate set to print by layer.
-5. **Select a support setting.** If unsure, choose **Keep original**. Then choose a **Prevent tipping** level and, optionally, a surface quality setting. With automatic calculation disabled, click **Calculate selection**.
-6. **Review the result.** Use **Compare original**, **Plate overview** and **Islands**. Level 3, **Paint supports**, can add marks to eligible parts. With **Keep original**, only parts with supports enabled receive marks. Open **Support edits** to inspect them. Use **Slice details** to compare time and filament.
-7. **Export a copy.** Reopen and slice it in Bambu Studio before printing. Check printer, filament, first layer, support placement and removal clearance. **Reinforce** and **Paint supports** can change first-layer speeds on every plate in the copy.
-
-For a multi-plate project, use **Save plate** for individual settings or **Batch** to apply one setup across all plates. The app does not send print jobs. Wait for work to finish and press Ctrl+C in the console to exit.
+1. **Prepare the project.** Open Bambu Studio once and configure your printer and nozzle. Set the actual material for each object and select the base process and layer height. Save a backup of the editable 3MF.
+2. **Launch the app.** Extract the entire Windows x64 ZIP to a writable folder. Run `BambooStudioAddon.exe` and leave its console open. If prompted, locate `bambu-studio.exe`. The workbench opens in your browser. Switch languages in the top bar.
+3. **Import 3MF.** Use a trusted project without post-processing scripts. Choose a single-material plate set to print by layer, then choose your settings. If automatic calculation is off, click **Calculate selection**.
+4. **Review and export.** Use **Compare original** and the layer slider. For multiple plates, use **Save plate** for individual settings or **Batch** for one setup across the project. Export a copy and reopen it in Bambu Studio.
+5. **Slice again before printing.** Check the printer, filaments, first layer, support placement and removal clearance. **Reinforce** and **Paint supports** can change first-layer speeds across every plate in the copy. The app never starts a print.
 
 ## Support comparisons
 
-These three previews show local changes after reslicing. The viewing angle and layer may differ slightly between views. The original GIF captions are in Chinese.
+These GIFs compare slicer previews. Viewing angles and layers may differ slightly. Captions are in Chinese.
 
-### AC06 · Extra support under a local feature
+### Cat tail · Before it joins the body
 
-![AC06 support paths before and after local reinforcement](assets/01-ac06-v2.gif)
-
-### Back cannon · Added bracing for tall parts
-
-![Support paths on the back cannon plate before and after reinforcement](assets/02-back-cannon-v2.gif)
-
-### Cat tail · Support before the tail joins the body
+Follow the tail from its first independent layers to the point where it meets the body. Look for support under the base of that separate section.
 
 ![Comparison of the support beneath the separate start of a cat tail](assets/03-cat-tail-v2.gif)
 
+### Back cannon · Tall, narrow parts
+
+Compare the extra bracing along the tall sections. Similar parts can end up with different support paths, so inspect each one.
+
+![Support paths on the back cannon plate before and after reinforcement](assets/02-back-cannon-v2.gif)
+
+### AC06 · A small local feature
+
+Look at the paths immediately below the feature. A nearby branch may still leave the underside exposed.
+
+![AC06 support paths before and after local reinforcement](assets/01-ac06-v2.gif)
+
 ## Limits and feedback
 
-**Always inspect the result before printing.** The app estimates risk. It cannot measure actual bed adhesion, material behavior or support strength. Print success, surface quality and compatibility across computers, printers and slicer versions remain unverified.
+- **Risk colors are estimates.** The app cannot measure real bed adhesion, nozzle strikes, vibration or support strength. Green parts can still fail. The GIFs show slicing results and do not establish a print success rate.
+- **Extra analysis takes time.** Testing alternative support paths can require several local slices. Complex plates may take longer to analyze than a single slice in Bambu Studio. Time and filament figures are slicer estimates.
+- **Compatibility varies.** Check the result on your printer, material and Bambu Studio version. Keep private models, device IDs and the `local` folder out of issue reports. Include the app version, printer model, filament, layer height, affected layers and steps to reproduce.
 
-For an issue report, include the app version, printer model, filament, layer height, affected layers and steps to reproduce. Hide usernames, paths and device IDs in screenshots. Keep private projects and the app’s `local` folder off public issue threads.
+## What's new in v1.1.1
+
+Find the running version in the top bar. Open **Creator** for GitHub, Douyin and a QR code. **Check for updates** queries GitHub only on request, without sending models or analysis records. A download button appears only for a newer stable Windows x64 ZIP. Installation stays manual. Slicing rules are unchanged from v1.1.0.
 
 ## Use and sharing
 
