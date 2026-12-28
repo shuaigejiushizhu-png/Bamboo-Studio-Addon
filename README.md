@@ -4,11 +4,19 @@
 
 [**Download for Windows x64**](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases/latest) · [All releases](https://github.com/shuaigejiushizhu-png/Bamboo-Studio-Addon/releases) · [License](LICENSE.md)
 
-**v1.1.0** · English and Simplified Chinese · Portable · Runs locally · Free for non-commercial use
+**v1.1.1** · English and Simplified Chinese · Portable · Runs locally · Free for non-commercial use
 
 ![English workbench showing support settings, estimated print time and filament changes, added supports in purple and the selected part’s stability chart](assets/overview-v1.1.0-en.png)
 
-*The English workbench with a sliced example plate. Blue paths show existing supports and purple paths highlight additions. The chart tracks the selected part as it grows.*
+*A sliced example plate in the v1.1.0 English workbench. The analysis view is unchanged in v1.1.1. Blue paths show existing supports and purple paths highlight additions. The chart tracks the selected part as it grows.*
+
+## What's new in v1.1.1
+
+- **See your version** next to the app name, even when reviewing a plate analyzed in an older version.
+- **Open Creator** for the developer’s GitHub and Douyin profiles. Scan the QR code to open Douyin on your phone.
+- **Check for updates** in the Creator menu. The app contacts GitHub only when you request a check. It sends no models or analysis records. A download button appears only when a newer stable Windows x64 ZIP is available. Installation stays manual.
+
+The slicing and support rules are unchanged from v1.1.0.
 
 ## What to look for
 
